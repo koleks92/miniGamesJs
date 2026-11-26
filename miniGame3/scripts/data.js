@@ -66,7 +66,7 @@ export const potter = {
 export const gameOverMessages = [
   "Yay, I'm super hungry",
   "How many chips did you bring ?",
-  "Thank you so much :)"
-]
-
-
+  "Thank you so much :)",
+  "",
+  "Click here to start again!",
+];

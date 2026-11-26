@@ -9,7 +9,7 @@ import {
   cubes,
   gameOverMessages,
 } from "./data.js";
-import { drawInfoBox, drawText } from "./draw.js";
+import { drawInfoBox, drawPointsText, drawText } from "./draw.js";
 import { wrap } from "./helpers.js";
 import { imgSources } from "./images.js";
 
@@ -39,10 +39,17 @@ const ctx = c.getContext("2d");
 
 // Message box shown when the game is over
 // (note: measured before the canvas is resized in onImageLoaded)
-const box = {
+const messageBox = {
   x: c.width / 4,
   y: c.height / 4,
   w: c.width / 2,
+  h: c.height / 8,
+};
+
+const pointsBox = {
+  x: c.width / 24,
+  y: c.height / 12,
+  w: c.width / 12,
   h: c.height / 8,
 };
 
@@ -74,6 +81,35 @@ let collectedChips = 0; // not used yet
 // Typewriter text
 let charIndex = 0;
 let messageIndex = 0;
+
+// Restart function
+function resetGame() {
+  // World scroll
+  bgX = 0; // how far the world has scrolled (negative = moved right)
+  speed = 4.5; // pixels per frame when walking
+
+  // Player vertical movement (y = 0 is the ground, negative = in the air)
+  y = 0;
+  vy = 0; // vertical velocity
+  onGround = true;
+
+  // Player look and movement
+  running = false;
+  playerDir = 1; // 1 = facing right, -1 = facing left
+  playerImageSrc; // the sprite chosen each frame
+
+  // Game status
+  dead = false;
+  gameOver = false;
+
+  // Chips
+  remainingChips = [...chips];
+  collectedChips = 0; // not used yet
+
+  // Typewriter text
+  charIndex = 0;
+  messageIndex = 0;
+}
 
 // ============================================================
 // IMAGE LOADING
@@ -114,7 +150,7 @@ const jump = () => {
 };
 
 // ============================================================
-// KEYBOARD INPUT
+// KEYBOARD INPUT && MOUSE INPUT
 // ============================================================
 // Each key has a "pressed" flag, and a function the game loop runs while held
 const buttons = {
@@ -140,6 +176,13 @@ document.addEventListener("keyup", (e) => {
 
   if (e.key === "ArrowLeft" || e.key === "ArrowRight") {
     running = false;
+  }
+});
+
+// Restart
+c.addEventListener("click", () => {
+  if (gameOver && messageIndex === gameOverMessages.length - 1) {
+    resetGame();
   }
 });
 
@@ -268,6 +311,7 @@ function onImageLoaded() {
       // Chips: collect
       const chip = collides(remainingChips);
       if (chip) {
+        collectedChips++;
         remainingChips = remainingChips.filter((item) => item !== chip);
       }
 
@@ -281,12 +325,7 @@ function onImageLoaded() {
 
     // ----- 5. Restart once the player has fallen off the bottom -----
     if (dead && y > h1 + playerH) {
-      bgX = 0;
-      y = 0;
-      vy = 0;
-      dead = false;
-      onGround = true;
-      remainingChips = [...chips];
+      resetGame();
     }
 
     // ----- 6. Background offsets (layer 2 moves at half speed) -----
@@ -379,7 +418,7 @@ function onImageLoaded() {
       onGround = true;
 
       // Draw the messages
-      drawInfoBox(box, ctx);
+      drawInfoBox(messageBox, ctx);
       charIndex = Math.min(
         charIndex + 0.3,
         gameOverMessages[messageIndex].length + pause,
@@ -388,7 +427,7 @@ function onImageLoaded() {
         0,
         Math.floor(charIndex),
       );
-      drawText(box, sliced, ctx);
+      drawText(messageBox, sliced, ctx);
 
       if (charIndex === gameOverMessages[messageIndex].length + pause) {
         if (messageIndex !== gameOverMessages.length - 1) {
@@ -413,6 +452,10 @@ function onImageLoaded() {
     if (playerX + bgX <= -3300) {
       gameOver = true;
     }
+
+    // ----- 14. Points / Chips
+    drawPointsText(pointsBox, collectedChips, ctx);
+    ctx.drawImage(images.chip, pointsBox.x * 2.5, pointsBox.y * 1.25, pointsBox.w * 0.75, pointsBox.h * 0.75);
 
     requestAnimationFrame(gameLoop);
   }
