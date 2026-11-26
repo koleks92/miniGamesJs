@@ -8,6 +8,7 @@ import {
   chips,
   cubes,
   gameOverMessages,
+  endPoint,
 } from "./data.js";
 import { drawInfoBox, drawPointsText, drawText } from "./draw.js";
 import { wrap } from "./helpers.js";
@@ -448,14 +449,22 @@ function onImageLoaded() {
       potter.h,
     );
 
+    console.log(-endPoint.x);
+    console.log(playerX + bgX);
     // ----- 13. Check if the player reached the end -----
-    if (playerX + bgX <= -3300) {
+    if (playerX + bgX <= -endPoint.x) {
       gameOver = true;
     }
 
     // ----- 14. Points / Chips
     drawPointsText(pointsBox, collectedChips, ctx);
-    ctx.drawImage(images.chip, pointsBox.x * 2.5, pointsBox.y * 1.25, pointsBox.w * 0.75, pointsBox.h * 0.75);
+    ctx.drawImage(
+      images.chip,
+      pointsBox.x * 2.5,
+      pointsBox.y * 1.25,
+      pointsBox.w * 0.75,
+      pointsBox.h * 0.75,
+    );
 
     requestAnimationFrame(gameLoop);
   }

@@ -20,7 +20,12 @@ export const obstacles = [
   { x: 28 * CRATE_SIZE, y: -CRATE_SIZE, w: CRATE_SIZE, h: CRATE_SIZE },
   { x: 29 * CRATE_SIZE, y: -CRATE_SIZE, w: CRATE_SIZE, h: CRATE_SIZE },
   { x: 29 * CRATE_SIZE, y: -(CRATE_SIZE * 2), w: CRATE_SIZE, h: CRATE_SIZE },
+  { x: 33 * CRATE_SIZE, y: -(CRATE_SIZE * 3), w: CRATE_SIZE, h: CRATE_SIZE },
+  { x: 36 * CRATE_SIZE, y: -(CRATE_SIZE * 3), w: CRATE_SIZE, h: CRATE_SIZE },
   { x: 40 * CRATE_SIZE, y: -CRATE_SIZE, w: CRATE_SIZE, h: CRATE_SIZE },
+  { x: 44 * CRATE_SIZE, y: -(CRATE_SIZE * 3), w: CRATE_SIZE, h: CRATE_SIZE },
+  { x: 48 * CRATE_SIZE, y: -(CRATE_SIZE * 3), w: CRATE_SIZE, h: CRATE_SIZE },
+  { x: 52 * CRATE_SIZE, y: -CRATE_SIZE, w: CRATE_SIZE, h: CRATE_SIZE },
 ];
 
 // Spikes
@@ -28,12 +33,28 @@ export const spikes = [
   { x: 6.25 * CRATE_SIZE, y: -CRATE_SIZE, w: CRATE_SIZE, h: CRATE_SIZE },
   { x: 7.25 * CRATE_SIZE, y: -CRATE_SIZE, w: CRATE_SIZE, h: CRATE_SIZE },
   { x: 18 * CRATE_SIZE, y: -CRATE_SIZE, w: CRATE_SIZE, h: CRATE_SIZE },
+  { x: 41 * CRATE_SIZE, y: -CRATE_SIZE, w: CRATE_SIZE, h: CRATE_SIZE },
+  { x: 42 * CRATE_SIZE, y: -CRATE_SIZE, w: CRATE_SIZE, h: CRATE_SIZE },
+  { x: 43 * CRATE_SIZE, y: -CRATE_SIZE, w: CRATE_SIZE, h: CRATE_SIZE },
+  { x: 44 * CRATE_SIZE, y: -CRATE_SIZE, w: CRATE_SIZE, h: CRATE_SIZE },
+  { x: 45 * CRATE_SIZE, y: -CRATE_SIZE, w: CRATE_SIZE, h: CRATE_SIZE },
+  { x: 46 * CRATE_SIZE, y: -CRATE_SIZE, w: CRATE_SIZE, h: CRATE_SIZE },
+  { x: 47 * CRATE_SIZE, y: -CRATE_SIZE, w: CRATE_SIZE, h: CRATE_SIZE },
+  { x: 48 * CRATE_SIZE, y: -CRATE_SIZE, w: CRATE_SIZE, h: CRATE_SIZE },
+  { x: 49 * CRATE_SIZE, y: -CRATE_SIZE, w: CRATE_SIZE, h: CRATE_SIZE },
+  { x: 50 * CRATE_SIZE, y: -CRATE_SIZE, w: CRATE_SIZE, h: CRATE_SIZE },
+  { x: 51 * CRATE_SIZE, y: -CRATE_SIZE, w: CRATE_SIZE, h: CRATE_SIZE },
 ];
 
 // Chips
 export let chips = [
   { x: 6.75 * CRATE_SIZE, y: -CRATE_SIZE * 4, w: CRATE_SIZE, h: CRATE_SIZE },
   { x: 19 * CRATE_SIZE, y: -CRATE_SIZE * 5, w: CRATE_SIZE, h: CRATE_SIZE },
+  { x: 26 * CRATE_SIZE, y: -(CRATE_SIZE * 5), w: CRATE_SIZE, h: CRATE_SIZE },
+  { x: 33 * CRATE_SIZE, y: -(CRATE_SIZE * 4), w: CRATE_SIZE, h: CRATE_SIZE },
+  { x: 36 * CRATE_SIZE, y: -(CRATE_SIZE * 4), w: CRATE_SIZE, h: CRATE_SIZE },
+    { x: 46 * CRATE_SIZE, y: -(CRATE_SIZE * 6), w: CRATE_SIZE, h: CRATE_SIZE },
+
 ];
 
 // Sugar Cubes
@@ -54,9 +75,16 @@ export let cubes = [
   },
 ];
 
+export const endPoint = {
+  x: 54 * CRATE_SIZE,
+  y: -CRATE_SIZE * 1.5,
+  w: CRATE_SIZE * 1.5,
+  h: CRATE_SIZE * 1.5,
+};
+
 // Jasiu Potter
 export const potter = {
-  x: 50 * CRATE_SIZE,
+  x: 62 * CRATE_SIZE,
   y: -CRATE_SIZE * 1.5,
   w: CRATE_SIZE * 1.5,
   h: CRATE_SIZE * 1.5,
